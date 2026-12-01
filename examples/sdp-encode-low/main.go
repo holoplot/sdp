@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"gortc.io/sdp"
+	"github.com/holoplot/sdp"
 )
 
 func main() {

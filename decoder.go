@@ -674,7 +674,7 @@ func (d *Decoder) decodeOrigin(m *Message) error {
 	if err = decodeUint64(p[1], &o.SessionID); err != nil {
 		return errors.Wrap(err, "failed to decode sess-id")
 	}
-	if err = decodeInt64(p[2], &o.SessionVersion); err != nil {
+	if err = decodeUint64(p[2], &o.SessionVersion); err != nil {
 		return errors.Wrap(err, "failed to decode sess-version")
 	}
 	decodeString(p[3], &o.NetworkType)

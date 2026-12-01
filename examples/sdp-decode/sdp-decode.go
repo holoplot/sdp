@@ -7,7 +7,7 @@ import (
 	"log"
 	"os"
 
-	"gortc.io/sdp"
+	"github.com/holoplot/sdp"
 )
 
 func main() {

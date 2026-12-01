@@ -3,7 +3,7 @@ package sdp
 import "testing"
 
 func TestDecodeOriginLargeSessionID(t *testing.T) {
-	const in = "v=0\r\no=- 11409895841274723886 2 IN IP4 192.168.100.54\r\ns=x\r\nt=0 0\r\n"
+	const in = "v=0\r\no=- 11409895841274723886 12409895841274723886 IN IP4 192.168.100.54\r\ns=x\r\nt=0 0\r\n"
 	s, err := DecodeSession([]byte(in), nil)
 	if err != nil {
 		t.Fatal(err)
@@ -14,5 +14,8 @@ func TestDecodeOriginLargeSessionID(t *testing.T) {
 	}
 	if m.Origin.SessionID != 11409895841274723886 {
 		t.Fatalf("unexpected sess-id %d", m.Origin.SessionID)
+	}
+	if m.Origin.SessionVersion != 12409895841274723886 {
+		t.Fatalf("unexpected sess-version %d", m.Origin.SessionVersion)
 	}
 }
