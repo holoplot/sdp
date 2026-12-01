@@ -616,6 +616,12 @@ func decodeInt(v []byte, i *int) error {
 	return err
 }
 
+func decodeUint64(v []byte, i *uint64) error {
+	var err error
+	*i, err = strconv.ParseUint(b2s(v), 10, 64)
+	return err
+}
+
 func decodeInt64(v []byte, i *int64) error {
 	var err error
 	*i, err = strconv.ParseInt(b2s(v), 10, 64)
@@ -665,7 +671,7 @@ func (d *Decoder) decodeOrigin(m *Message) error {
 	}
 	o := m.Origin
 	decodeString(p[0], &o.Username)
-	if err = decodeInt64(p[1], &o.SessionID); err != nil {
+	if err = decodeUint64(p[1], &o.SessionID); err != nil {
 		return errors.Wrap(err, "failed to decode sess-id")
 	}
 	if err = decodeInt64(p[2], &o.SessionVersion); err != nil {

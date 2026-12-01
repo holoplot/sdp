@@ -269,7 +269,7 @@ func (c ConnectionData) appendAddress(v []byte) []byte {
 // See https://tools.ietf.org/html/rfc4566#section-5.2.
 type Origin struct {
 	Username       string // <username>
-	SessionID      int64  // <sess-id>
+	SessionID      uint64 // <sess-id>
 	SessionVersion int64  // <sess-version>
 	NetworkType    string // <nettype>
 	AddressType    string // <addrtype>
@@ -311,7 +311,7 @@ func (o *Origin) Equal(b Origin) bool {
 func (s Session) AddOrigin(o Origin) Session {
 	v := make([]byte, 0, 2048)
 	v = appendSpace(append(v, o.Username...))
-	v = appendSpace(appendInt64(v, o.SessionID))
+	v = appendSpace(appendUint64(v, o.SessionID))
 	v = appendSpace(appendInt64(v, o.SessionVersion))
 	v = appendSpace(append(v, o.getNetworkType()...))
 	v = appendSpace(append(v, o.getAddressType()...))
